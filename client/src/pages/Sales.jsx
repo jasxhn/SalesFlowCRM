@@ -29,7 +29,8 @@ export default function Sales() {
   }, []);
 
   useEffect(() => {
-    loadSales();
+    const timer = window.setTimeout(() => { void loadSales(); }, 0);
+    return () => window.clearTimeout(timer);
   }, [loadSales]);
 
   useEffect(() => {
