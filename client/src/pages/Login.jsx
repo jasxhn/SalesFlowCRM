@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 
 const FEATURES = [
   'Track every lead from New to Won',
@@ -28,13 +28,6 @@ export default function Login() {
     setMode(next);
     setError('');
     setConfirm('');
-  }
-
-  function fillDemo(name) {
-    setMode('login');
-    setUsername(name);
-    setPassword('demo123');
-    setError('');
   }
 
   async function handleSubmit(e) {
@@ -173,17 +166,6 @@ export default function Login() {
             </button>
           </form>
 
-          <div className="auth-divider"><span>Try the demo</span></div>
-
-          <div className="auth-demo-row">
-            <button type="button" className="auth-demo-btn" onClick={() => fillDemo('demo1')}>
-              Use demo1
-            </button>
-            <button type="button" className="auth-demo-btn" onClick={() => fillDemo('demo2')}>
-              Use demo2
-            </button>
-          </div>
-          <p className="auth-hint center">Demo password: demo123</p>
         </div>
       </div>
     </div>
