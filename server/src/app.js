@@ -17,8 +17,31 @@ import { errorHandler, notFound } from './middleware/errorHandler.js';
 
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1); // Vercel sits behind a proxy; needed for rate limiting
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_ORIGIN?.split(',').map((origin) => origin.trim()) || 'http://localhost:5173' }));
+
+// Origins from env (comma-separated), plus localhost for local dev
+const staticOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+// Matches your frontend's production, branch and per-deployment Vercel URLs
+const vercelFrontend = /^https:\/\/sales-flow-crm-6ne5(-[a-z0-9-]+)?-jashansainics-3397\.vercel\.app$/;
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      // allow requests with no Origin header (curl, server-to-server)
+      if (!origin) return callback(null, true);
+      if (staticOrigins.includes(origin) || vercelFrontend.test(origin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
+  })
+);
+
 app.use(express.json({ limit: '32kb' }));
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 50, standardHeaders: 'draft-8', legacyHeaders: false }));
 
