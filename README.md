@@ -1,106 +1,190 @@
-# SalesflowCRM
+Here’s a shorter, simpler version—still professional, but more like a student portfolio project:
 
-SalesflowCRM is a full-stack customer relationship management application for tracking leads, customers, products, sales, and revenue. The React interface communicates with a Node.js/Express API backed by PostgreSQL. Records are scoped to the signed-in account.
+````markdown
+<div align="center">
+
+# SalesFlowCRM
+
+A full-stack CRM application built with the PERN stack to manage customers, leads, products, categories, and sales.
+
+**React · Express · PostgreSQL · Node.js**
+
+</div>
+
+## About
+
+SalesFlowCRM is a full-stack web application that keeps common sales and customer management tasks in one place. It includes secure authentication, protected routes, a dashboard with charts, and modules for managing CRM data.
+
+This project was built to practice full-stack development, REST API design, authentication, and PostgreSQL database operations.
 
 ## Features
 
-- Account registration and password-based login using bcrypt-hashed passwords and signed JWT sessions.
-- Dashboard with revenue, sales, customer, lead conversion, pipeline, and product insights.
-- Customer, lead, product, and category management with search and lead-stage filters.
-- Convert leads to customers and record sales with server-calculated totals.
-- Export customers, leads, and sales to Excel workbooks.
-- PostgreSQL persistence with per-user data access controls.
+- User registration and login with JWT authentication
+- Password hashing using bcrypt
+- Protected frontend routes and API endpoints
+- Customer and lead management
+- Product and category management
+- Sales tracking and data export
+- Dashboard statistics and charts
+- Responsive interface built with React
+- Security middleware, validation, and rate limiting
 
-## Technology
+## Tech Stack
 
-- **Frontend:** React, React Router, Vite, Recharts
-- **Backend:** Node.js, Express 5
-- **Database:** PostgreSQL (`pg`)
-- **Security:** bcrypt, JWT, Helmet, CORS, rate limiting, parameterized SQL
+**Frontend:** React, Vite, React Router, Recharts  
+**Backend:** Node.js, Express.js  
+**Database:** PostgreSQL  
+**Authentication:** JWT, bcryptjs  
+**Deployment:** Vercel
 
-## Backend architecture
+## Project Structure
 
-The Express API follows a modular MVC structure:
+```text
+SalesFlowCRM/
+├── client/                 # React frontend
+│   ├── src/
+│   │   ├── api/            # API configuration
+│   │   ├── components/     # Reusable components
+│   │   ├── context/        # Authentication context
+│   │   ├── pages/          # Application pages
+│   │   └── utils/
+│   └── package.json
+│
+├── server/                 # Express backend
+│   ├── api/                # Vercel serverless entry point
+│   ├── src/
+│   │   ├── config/         # Database and auth configuration
+│   │   ├── controllers/    # Request handlers
+│   │   ├── middleware/     # Auth and error middleware
+│   │   ├── models/         # Database queries
+│   │   ├── routes/         # API routes
+│   │   ├── app.js
+│   │   └── server.js
+│   └── package.json
+│
+└── README.md
+```
 
-- `src/routes` maps HTTP methods and paths to controller actions.
-- `src/controllers` validates request input, coordinates application behavior, and formats responses.
-- `src/models` contains PostgreSQL queries and persistence operations.
-- `src/middleware` handles authentication, async errors, and API error responses.
-- `src/config` initializes the database connection and schema; `src/utils` contains shared validation and error helpers.
-- `src/app.js` composes middleware and routes, while `src/server.js` owns startup and graceful shutdown.
+## Getting Started
 
-## Requirements
+### Prerequisites
 
-- Node.js 20.19+ (or 22.12+) and npm
-- A PostgreSQL database (Neon is supported)
+- Node.js and npm
+- PostgreSQL
+- Git
 
-## Setup
+### 1. Clone the repository
 
-### 1. Configure the API
+```bash
+git clone https://github.com/<your-username>/SalesFlowCRM.git
+cd SalesFlowCRM
+```
+
+### 2. Install dependencies
 
 ```bash
 cd server
 npm install
-cp .env.example .env
+
+cd ../client
+npm install
 ```
 
-Edit `server/.env` and set the following values:
+### 3. Configure environment variables
 
-```dotenv
-DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require
-JWT_SECRET=use-a-random-secret-at-least-32-characters-long
+Create `server/.env`:
+
+```env
 PORT=5000
+DATABASE_URL=postgresql://postgres:password@localhost:5432/salesflowcrm
+JWT_SECRET=your-long-random-secret
 CLIENT_ORIGIN=http://localhost:5173
 ```
 
-Keep `.env` private; it is excluded from Git. Do not put production credentials in source code or commit them. Tables and indexes are initialized automatically when the API starts. The database connection must be reachable from the machine running the API.
+Create `client/.env`:
 
-Start the API in the `server` directory:
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+Add any other variables required by your configuration files. Never commit `.env` files or put secrets in `VITE_` variables.
+
+### 4. Set up the database
+
+Create a PostgreSQL database named `salesflowcrm`, then apply your schema, migrations, or initialization process. Make sure `DATABASE_URL` points to the correct database.
+
+### 5. Run the application
+
+Start the backend:
 
 ```bash
+cd server
 npm run dev
 ```
 
-The API listens on `http://localhost:5000`. Its health endpoint is `http://localhost:5000/api/health`.
-
-### 2. Start the frontend
-
-In another terminal, from the repository root:
+Start the frontend in another terminal:
 
 ```bash
 cd client
-npm install
 npm run dev
 ```
 
-Open the Vite URL printed in the terminal (normally `http://localhost:5173`). Vite proxies `/api` requests to the backend, so the browser does not need a separate API URL. To change the proxy destination, set `API_PROXY_TARGET` before starting Vite.
+Open:
 
-### Production build
+- **Client:** http://localhost:5173
+- **API:** http://localhost:5000
+- **Health check:** http://localhost:5000/api/health
+
+## Available Scripts
+
+### Client
 
 ```bash
-cd client
-npm run build
+npm run dev       # Start development server
+npm run build     # Create production build
+npm run preview   # Preview production build
+npm run lint      # Run ESLint
 ```
 
-Run the API with `cd server && npm start`. For deployment, serve the built frontend from a static host or configure the Express deployment/reverse proxy to serve the client and forward `/api` traffic. Configure `CLIENT_ORIGIN`, `DATABASE_URL`, and a strong `JWT_SECRET` for the deployment environment.
+### Server
 
-## API overview
+```bash
+npm run dev       # Start server in watch mode
+npm start         # Start server normally
+```
 
-All routes below require `Authorization: Bearer <token>` except registration, login, and health. JSON errors use an `error` property.
+## API Routes
 
-| Resource | Endpoints |
-| --- | --- |
-| Authentication | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` |
-| Dashboard | `GET /api/dashboard` |
-| Categories | `GET/POST /api/categories`, `PUT/DELETE /api/categories/:id` |
-| Customers | `GET/POST /api/customers`, `PUT/DELETE /api/customers/:id` |
-| Leads | `GET/POST /api/leads`, `PUT/DELETE /api/leads/:id`, `PATCH /api/leads/:id/stage`, `POST /api/leads/:id/convert` |
-| Products | `GET/POST /api/products`, `PUT/DELETE /api/products/:id` |
-| Sales | `GET/POST /api/sales`, `DELETE /api/sales/:id` |
-| Exports | `GET /api/export/customers`, `GET /api/export/leads`, `GET /api/export/sales` |
+| Module | Endpoint |
+|---|---|
+| Authentication | `/api/auth` |
+| Health | `/api/health` |
+| Categories | `/api/categories` |
+| Customers | `/api/customers` |
+| Leads | `/api/leads` |
+| Products | `/api/products` |
+| Sales | `/api/sales` |
+| Dashboard | `/api/dashboard` |
+| Export | `/api/export` |
 
-## Notes
+## Deployment
 
-- New registrations create independent user workspaces; demo credentials are not provided.
-- The API never accepts a user ID from the browser to choose a workspace; it derives the account from the verified session token.
-- Use HTTPS and a managed secret store for public production deployments.
+This project can be deployed as two separate Vercel projects:
+
+1. Create a hosted PostgreSQL database using a provider such as Neon or Supabase.
+2. Deploy the **server** with Root Directory set to `server`.
+3. Add `DATABASE_URL`, `JWT_SECRET`, `CLIENT_ORIGIN`, and any other required server variables.
+4. Deploy the **client** with Root Directory set to `client`.
+5. Set `VITE_API_URL` to your deployed API URL.
+6. Set `CLIENT_ORIGIN` on the server to your deployed client URL.
+7. Redeploy both projects after changing environment variables.
+
+## Author
+
+**Your Name**  
+GitHub: [@your-username](https://github.com/your-username)
+
+## License
+
+This project is currently unlicensed. Add a `LICENSE` file if you want to specify how others may use or modify it.
+````
