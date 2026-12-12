@@ -18,6 +18,17 @@ SalesflowCRM is a full-stack customer relationship management application for tr
 - **Database:** PostgreSQL (`pg`)
 - **Security:** bcrypt, JWT, Helmet, CORS, rate limiting, parameterized SQL
 
+## Backend architecture
+
+The Express API follows a modular MVC structure:
+
+- `src/routes` maps HTTP methods and paths to controller actions.
+- `src/controllers` validates request input, coordinates application behavior, and formats responses.
+- `src/models` contains PostgreSQL queries and persistence operations.
+- `src/middleware` handles authentication, async errors, and API error responses.
+- `src/config` initializes the database connection and schema; `src/utils` contains shared validation and error helpers.
+- `src/app.js` composes middleware and routes, while `src/server.js` owns startup and graceful shutdown.
+
 ## Requirements
 
 - Node.js 20.19+ (or 22.12+) and npm
