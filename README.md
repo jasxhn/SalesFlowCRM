@@ -1,6 +1,3 @@
-Here’s a shorter, simpler version—still professional, but more like a student portfolio project:
-
-````markdown
 <div align="center">
 
 # SalesFlowCRM
@@ -76,7 +73,7 @@ SalesFlowCRM/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/SalesFlowCRM.git
+git clone https://github.com/jasxhn/SalesFlowCRM.git
 cd SalesFlowCRM
 ```
 
@@ -181,10 +178,9 @@ This project can be deployed as two separate Vercel projects:
 
 ## Author
 
-**Your Name**  
-GitHub: [@your-username](https://github.com/your-username)
+**jasxhn**  
+GitHub: [@jasxhn](https://github.com/jasxhn)
 
 ## License
 
 This project is currently unlicensed. Add a `LICENSE` file if you want to specify how others may use or modify it.
-````
